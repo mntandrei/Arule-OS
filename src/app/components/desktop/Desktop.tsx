@@ -3,16 +3,23 @@
 import {useCallback, useRef, useState, useEffect} from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+
 import DesktopGrid from "./DesktopGrid";
 import Taskbar from "./Taskbar";
-import type {AppId, IconPosition} from "../../types/desktop";
+
+import type {AppId, IconPosition, WindowState} from "../../types/desktop";
+
 import { saveIconPositions, getIconPositions, } from "../../lib/desktopStorage";   
 import { saveOpenWindows, getOpenWindows } from "../../lib/session";
+
 import AppWindow from "../workspace/AppWindow";
 import Browser from "../apps/Browser";
 import About from "../apps/About";
-import type { WindowState } from "../../types/desktop";
+import FileExplorer from "../apps/FileExplorer";
+import Settings from "../apps/Settings";
+
 import QuickSettings from "../panels/QuickSettings";
+
 
 export default function Desktop() {
   const desktopRef = useRef<HTMLElement>(null);
@@ -265,7 +272,9 @@ const toggleMinimize = (id: AppId) => {
           onMaximize={toggleMaximize}>
           {win.id === "browser" && <Browser />}
           {win.id === "about" && <About />}
-          {win.id !== "browser" && win.id !== "about" && <p>Test application</p>}
+          {win.id === "explorer" && <FileExplorer />}
+          {win.id === "settings" && <Settings />}
+          {win.id !== "browser" && win.id !== "explorer" && win.id !== "settings" && <p>Test application</p>}
         </AppWindow>
       ))}
 
