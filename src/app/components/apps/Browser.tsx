@@ -1,8 +1,12 @@
 "use client";
 import { useState } from "react";
-import {ArrowRight, RefreshCw, ExternalLink, Globe} from "lucide-react";
+import {ArrowRight, RefreshCw, ExternalLink, Globe, WifiOff} from "lucide-react";
 
-export default function Browser() {
+type BrowserProps = {
+  isWifiEnabled: boolean;
+};
+
+export default function Browser({ isWifiEnabled }: BrowserProps) {
   const [inputUrl, setInputUrl] = useState("https://skill-tracker-henna.vercel.app/");
   const [currentUrl, setCurrentUrl] = useState("https://skill-tracker-henna.vercel.app/");
   const [refreshKey, setRefreshKey] = useState(0);
@@ -77,12 +81,30 @@ export default function Browser() {
         </a>
       </form>
 
-      <iframe
-        key={refreshKey}
-        src={currentUrl}
-        title="Arule Browser"
-        sandbox="allow-scripts allow-forms allow-same-origin"
-        className="min-h-0 w-full flex-1 border-0 bg-white"/>
+      {isWifiEnabled ? (
+        <iframe
+          key={refreshKey}
+          src={currentUrl}
+          title="Arule Browser"
+          sandbox="allow-scripts allow-forms allow-same-origin"
+          className="min-h-0 w-full flex-1 border-0 bg-white"/>
+      ) : (
+        <div className="flex h-full flex-col items-center justify-center gap-4 px-6 text-center">
+          <WifiOff size={64} strokeWidth={1.5} className="text-white/40" />
+
+          <h1 className="text-2xl font-semibold text-white/90">
+            No internet connection
+          </h1>
+
+          <p className="max-w-sm text-sm text-white/50">
+            Please enable Wi-Fi in Quick Settings and try again.
+          </p>
+
+          <span className="text-xs tracking-wider text-white/30">
+            ERR_INTERNET_DISCONNECTED
+          </span>
+        </div>
+      )}
 
     </div>
   );

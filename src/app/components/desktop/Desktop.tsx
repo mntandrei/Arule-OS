@@ -226,17 +226,8 @@ const toggleMinimize = (id: AppId) => {
   setOpenWindows((prev) =>
     prev.map((win) =>
       win.id === id
-        ? { 
-            ...win,
-            isMinimized: !win.isMinimized,
-            zIndex: win.isMinimized
-              ? Math.max(0, ...prev.map((w) => w.zIndex)) + 1
-              : win.zIndex,
-          }
-        : win
-    )
-  );
-};
+        ? { ...win, isMinimized: !win.isMinimized, zIndex: win.isMinimized ? Math.max(0, ...prev.map((w) => w.zIndex)) + 1 : win.zIndex, } : win));
+      };
 
   useGSAP(() => {
     gsap.fromTo(
@@ -270,7 +261,9 @@ const toggleMinimize = (id: AppId) => {
           onClickClose={() => setOpenWindows((prev) => prev.filter((item) => item.id !== win.id))}
           onMinimize={toggleMinimize}
           onMaximize={toggleMaximize}>
-          {win.id === "browser" && <Browser />}
+          {win.id === "browser" && (
+            <Browser isWifiEnabled={isWifiEnabled} />
+          )}
           {win.id === "about" && <About />}
           {win.id === "explorer" && <FileExplorer />}
           {win.id === "settings" && <Settings />}
