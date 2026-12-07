@@ -16,15 +16,14 @@ export default function QuickSettings({isWifiEnabled, isBluetoothEnabled, volume
   return (
     <div className="absolute bottom-[72px] right-4 z-[60] w-[320px] max-w-[calc(100vw-32px)] overflow-hidden rounded-2xl border border-white/15 bg-[#121925]/95 text-white shadow-2xl shadow-black/50 backdrop-blur-xl">
       <div className="p-5">
-        <h2 className="mb-5 text-sm font-medium tracking-wide text-white/90">
+        <h2 className="mb-5 text-sm font-medium tracking-wide text-white/70 justify-center flex">
           Quick Settings
         </h2>
 
         <div className="grid grid-cols-2 gap-3">
           <div className="flex flex-col items-center gap-2">
             <div
-              className={`flex h-12 w-full overflow-hidden rounded-lg transition-colors duration-200 ${
-                isWifiEnabled ? "bg-emerald-500/80" : "bg-white/5"}`}>
+              className={`flex h-12 w-full overflow-hidden rounded-lg transition-colors duration-200 ${isWifiEnabled ? "bg-emerald-500/80" : "bg-white/5"}`}>
               <button
                 type="button"
                 aria-label="Toggle Wi-Fi"

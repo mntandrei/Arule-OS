@@ -17,6 +17,7 @@ import Browser from "../apps/Browser";
 import About from "../apps/About";
 import FileExplorer from "../apps/FileExplorer";
 import Settings from "../apps/Settings";
+import Trash from "../apps/Trash";
 
 import QuickSettings from "../panels/QuickSettings";
 
@@ -267,7 +268,7 @@ const toggleMinimize = (id: AppId) => {
           {win.id === "about" && <About />}
           {win.id === "explorer" && <FileExplorer />}
           {win.id === "settings" && <Settings />}
-          {win.id !== "browser" && win.id !== "explorer" && win.id !== "settings" && <p>Test application</p>}
+          {win.id === "trash" && <Trash />}
         </AppWindow>
       ))}
 
