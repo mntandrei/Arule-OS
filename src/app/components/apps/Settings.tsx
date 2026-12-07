@@ -1,15 +1,4 @@
-import {
-  House,
-  Monitor,
-  Palette,
-  Wifi,
-  Bluetooth,
-  Volume2,
-  ShieldCheck,
-  Info,
-  UserRound,
-  ChevronRight,
-} from "lucide-react";
+import {House, Monitor, Palette, Wifi,Bluetooth, Volume2, ShieldCheck, Info, UserRound, ChevronRight} from "lucide-react";
 
 const categories = [
   {
@@ -77,8 +66,7 @@ export default function Settings() {
         <nav className="flex flex-col gap-1">
           <button
             type="button"
-            className="flex items-center gap-3 border-l-2 border-emerald-400 bg-emerald-400/10 px-5 py-3.5 text-left text-sm text-emerald-400"
-          >
+            className="flex items-center gap-3 border-l-2 border-emerald-400 bg-emerald-400/10 px-5 py-3.5 text-left text-sm text-emerald-400">
             <House size={18} strokeWidth={1.5} />
             Home
           </button>
@@ -87,8 +75,7 @@ export default function Settings() {
             <button
               key={id}
               type="button"
-              className="flex items-center gap-3 border-l-2 border-transparent px-5 py-3.5 text-left text-sm text-white/60 transition-colors hover:bg-white/5 hover:text-white"
-            >
+              className="flex items-center gap-3 border-l-2 border-transparent px-5 py-3.5 text-left text-sm text-white/60 transition-colors hover:bg-white/5 hover:text-white">
               <Icon size={18} strokeWidth={1.5} className="shrink-0" />
               <span className="truncate">{name}</span>
             </button>
@@ -110,13 +97,11 @@ export default function Settings() {
             <button
               key={id}
               type="button"
-              className="group flex w-full items-center gap-5 px-8 py-5 text-left transition-colors hover:bg-white/5"
-            >
+              className="group flex w-full items-center gap-5 px-8 py-5 text-left transition-colors hover:bg-white/5">
               <Icon
                 size={23}
                 strokeWidth={1.5}
-                className="shrink-0 text-white/60 transition-colors group-hover:text-emerald-400"
-              />
+                className="shrink-0 text-white/60 transition-colors group-hover:text-emerald-400"/>
 
               <div className="min-w-0 flex-1">
                 <h3 className="text-sm font-medium">{name}</h3>
@@ -127,8 +112,7 @@ export default function Settings() {
 
               <ChevronRight
                 size={18}
-                className="shrink-0 text-white/20 group-hover:text-white/60"
-              />
+                className="shrink-0 text-white/20 group-hover:text-white/60"/>
             </button>
           ))}
         </div>
