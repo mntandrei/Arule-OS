@@ -40,8 +40,7 @@ export default function Taskbar({openWindows, onToggleMinimize, onQuickSettingsC
     <footer
       className="pointer-events-none fixed inset-x-0 bottom-3 z-50 grid h-14 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
       <div className="hidden lg:block" />
-
-
+      
       <div className="os-glass os-themed pointer-events-auto flex h-14 min-w-0 items-center gap-2 overflow-x-auto rounded-2xl px-3 scrollbar-none lg:justify-self-center">
 
         <button

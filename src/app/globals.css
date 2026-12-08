@@ -305,9 +305,6 @@ input[class~="bg-transparent"] {
   scrollbar-color: var(--os-muted) transparent;
 }
 
-/* ========================================
-   ARULE OS — GLASS DESIGN SYSTEM
-======================================== */
 
 [data-theme="dark"] {
   --os-glass-opacity: 86%;

@@ -11,8 +11,6 @@ export type DesktopPreferences = {
   accentColor: string;
 };
 
-// ICON POSITIONS
-
 export function saveIconPositions(iconPositions: IconPosition[]) {
   localStorage.setItem(
     "iconPositions",
@@ -25,8 +23,6 @@ export function getIconPositions(): IconPosition[] | null {
 
   return stored ? JSON.parse(stored) : null;
 }
-
-// DESKTOP PREFERENCES
 
 export function savePreferences(preferences: DesktopPreferences) {
   try {

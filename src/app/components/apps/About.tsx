@@ -64,7 +64,6 @@ export default function About() {
   return (
     <div className="os-themed mx-auto flex w-full max-w-4xl flex-col gap-8 p-2 text-[color:var(--os-text)]">
 
-
       <section
         className="relative isolate overflow-hidden rounded-3xl border border-[color:var(--os-accent-border)] p-6 sm:p-8"
         style={{
@@ -77,8 +76,7 @@ export default function About() {
         }}>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-20 -top-20 -z-10 h-64 w-64 rounded-full bg-[var(--os-accent-soft)] blur-3xl"
-        />
+          className="pointer-events-none absolute -right-20 -top-20 -z-10 h-64 w-64 rounded-full bg-[var(--os-accent-soft)] blur-3xl"/>
 
         <div className="flex flex-wrap items-center gap-5">
 
@@ -86,8 +84,7 @@ export default function About() {
             <Monitor
               size={38}
               strokeWidth={1.6}
-              className="text-[color:var(--os-accent)]"
-            />
+              className="text-[color:var(--os-accent)]"/>
           </div>
 
           <div className="min-w-0">
@@ -143,8 +140,7 @@ export default function About() {
         <div className="flex items-center gap-2">
           <CodeXml
             size={19}
-            className="text-[color:var(--os-accent)]"
-          />
+            className="text-[color:var(--os-accent)]"/>
 
           <h2 className="text-base font-semibold">
             About the project
@@ -250,8 +246,7 @@ export default function About() {
 
           <span
             aria-hidden="true"
-            className="relative flex h-2.5 w-2.5 shrink-0"
-          >
+            className="relative flex h-2.5 w-2.5 shrink-0">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--os-accent)] opacity-50 motion-reduce:animate-none" />
 
             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--os-accent)]" />
