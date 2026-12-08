@@ -1,6 +1,6 @@
 "use client";
 
-import {House, Monitor, Palette, Wifi, Bluetooth, Volume2, ShieldCheck, UserRound} from "lucide-react";
+import {House, Monitor, Palette, Wifi, Bluetooth, Volume2, ShieldCheck, UserRound, Sun} from "lucide-react";
 
 import { useState } from "react";
 
@@ -20,7 +20,13 @@ type SettingsProps = {
   isBluetoothEnabled: boolean;
   setIsBluetoothEnabled: (enabled: boolean) => void;
   isAirplaneModeEnabled: boolean;
-setIsAirplaneModeEnabled: (enabled: boolean) => void;
+  setIsAirplaneModeEnabled: (enabled: boolean) => void;
+  wallpaper: string;
+  onWallpaperChange: (id: string) => void;
+  isDarkMode: boolean;
+  setIsDarkMode: (enabled: boolean) => void;
+  accentColor: string;
+  setAccentColor: (color: string) => void;
 };
 
 const categories = [
@@ -62,7 +68,7 @@ const categories = [
   },
 ];
 
-export default function Settings({volume, setVolume, isWifiEnabled, setIsWifiEnabled, isBluetoothEnabled, setIsBluetoothEnabled, isAirplaneModeEnabled, setIsAirplaneModeEnabled}: SettingsProps) {
+export default function Settings({volume, setVolume, isWifiEnabled, setIsWifiEnabled, isBluetoothEnabled, setIsBluetoothEnabled, isAirplaneModeEnabled, setIsAirplaneModeEnabled, wallpaper, onWallpaperChange, isDarkMode, setIsDarkMode, accentColor, setAccentColor}: SettingsProps) {
   const [activePanel, setActivePanel] = useState("home");
 
   return (
@@ -122,10 +128,6 @@ export default function Settings({volume, setVolume, isWifiEnabled, setIsWifiEna
 
         {activePanel === "system" && <SystemPanel />}
 
-        {activePanel === "personalization" && (
-          <PersonalizationPanel />
-        )}
-
         {activePanel === "network" && (
           <NetworkPanel
             wifiEnabled={isWifiEnabled}
@@ -147,6 +149,16 @@ export default function Settings({volume, setVolume, isWifiEnabled, setIsWifiEna
         )}
 
         {activePanel === "privacy" && <PrivacyPanel />}
+
+        {activePanel === "personalization" && (
+          <PersonalizationPanel
+            wallpaper={wallpaper}
+            onWallpaperChange={onWallpaperChange}
+            isDarkMode={isDarkMode}
+            setIsDarkMode={setIsDarkMode}
+            accentColor={accentColor}
+            setAccentColor={setAccentColor}/>
+        )}
       </section>
     </div>
   );

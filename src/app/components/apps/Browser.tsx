@@ -1,4 +1,5 @@
 "use client";
+
 import { useState } from "react";
 import {ArrowRight, RefreshCw, ExternalLink, Globe, WifiOff} from "lucide-react";
 
@@ -51,8 +52,10 @@ export default function Browser({ isWifiEnabled }: BrowserProps) {
           <RefreshCw size={18} />
         </button>
 
-        <div className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-white/10 bg-black/20 px-3">
-          <Globe size={16} className="shrink-0 text-white/40" />
+        <div className="flex min-w-0 flex-1 items-center gap-3 rounded-lg border border-[color:var(--os-border)] bg-[var(--os-hover)] px-3 focus-within:border-[color:var(--os-accent)]">
+          <Globe
+            size={16}
+            className="shrink-0 text-[color:var(--os-muted)]"/>
 
           <input
             type="text"
@@ -60,8 +63,8 @@ export default function Browser({ isWifiEnabled }: BrowserProps) {
             value={inputUrl}
             onChange={(event) => setInputUrl(event.target.value)}
             placeholder="Enter website URL"
-            className="min-w-0 flex-1 bg-transparent py-2 text-sm text-white outline-none"/>
-
+            style={{ backgroundColor: "transparent" }}
+            className="w-0 min-w-0 flex-1 py-2 pl-1 pr-2 text-sm text-[color:var(--os-text)] outline-none"/>
         </div>
 
         <button

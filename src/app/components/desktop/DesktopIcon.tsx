@@ -18,7 +18,7 @@ export default function DesktopIcon({name, type, onClick, variant = "desktop", i
       aria-label={name}
       title={name}
       className={`relative flex items-center justify-center rounded-lg text-white transition-all duration-200 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-emerald-400 ${
-        variant === "desktop" ? "h-14 w-full min-w-0 flex-col gap-1 p-1" : "h-10 w-10 shrink-0 hover:scale-110 hover:text-emerald-400"}`}>
+      variant === "desktop" ? "h-14 w-full min-w-0 flex-col gap-1 p-1" : "h-10 w-10 shrink-0 hover:scale-110 hover:text-emerald-400"}`}>
       {type === "folder" && <Folder size={iconSize} />}
       {type === "browser" && <Globe size={iconSize} />}
       {type === "settings" && <Settings size={iconSize} />}
@@ -32,9 +32,7 @@ export default function DesktopIcon({name, type, onClick, variant = "desktop", i
       )}
 
       {variant === "taskbar" && (
-        <span
-          className={`absolute bottom-0.5 h-0.5 w-4 rounded-full transition-colors duration-200 ${
-            isActive ? "bg-emerald-400" : "bg-white"}`}/>
+        <span className={`absolute -bottom-1 left-1/2 h-[3px] -translate-x-1/2 rounded-full transition-all duration-300 ${isActive ? "w-4 bg-[var(--os-accent)] shadow-[0_0_8px_var(--os-accent)]" : "w-0 bg-transparent"}`}/>
       )}
     </button>
   );

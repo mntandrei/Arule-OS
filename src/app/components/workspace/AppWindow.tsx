@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import {Minus, Square, X, AppWindow as WindowIcon, Copy} from "lucide-react";
+
 import type { ReactNode, PointerEvent } from "react";
 import type { AppId, WindowState } from "../../types/desktop";
 
@@ -17,7 +18,14 @@ type AppWindowProps = {
 
 export default function AppWindow({title, children, onClickClose, windowState, onMove, onMinimize, onMaximize}: AppWindowProps) {
   const [isDragging, setIsDragging] = useState(false);
-  const dragRef = useRef<{pointerId: number; startX: number; startY: number; windowX: number; windowY: number;} | null>(null);
+
+  const dragRef = useRef<{
+    pointerId: number;
+    startX: number;
+    startY: number;
+    windowX: number;
+    windowY: number;
+  } | null>(null);
 
   const handlePointerDown = (event: PointerEvent<HTMLElement>) => {
     if (event.button !== 0) return;
@@ -62,10 +70,11 @@ export default function AppWindow({title, children, onClickClose, windowState, o
 
   const handlePointerEnd = (event: PointerEvent<HTMLElement>) => {
     if (dragRef.current?.pointerId !== event.pointerId) {
-        return;
+      return;
     }
 
     dragRef.current = null;
+
     setIsDragging(false);
 
     if (
@@ -82,70 +91,72 @@ export default function AppWindow({title, children, onClickClose, windowState, o
       style={{
         left: windowState.isMaximized ? 0 : windowState.x,
         top: windowState.isMaximized ? 0 : windowState.y,
-        width: windowState.isMaximized ? "100%" : windowState.width,
-        height: windowState.isMaximized ? "calc(100% - 72px)" : windowState.height,
+        width: windowState.isMaximized
+          ? "100%"
+          : windowState.width,
+        height: windowState.isMaximized
+          ? "calc(100% - 72px)"
+          : windowState.height,
         zIndex: windowState.zIndex,
         display: windowState.isMinimized ? "none" : undefined,
       }}
-
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerEnd}
-        onPointerCancel={handlePointerEnd}
-        onLostPointerCapture={handlePointerEnd}
-        className="absolute flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#121925]/95 shadow-2xl shadow-black/50 backdrop-blur-xl">
-
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerEnd}
+      onPointerCancel={handlePointerEnd}
+      onLostPointerCapture={handlePointerEnd}
+      className="os-themed absolute flex flex-col overflow-hidden rounded-2xl border border-[color:var(--os-border)] bg-[var(--os-surface)] text-[color:var(--os-text)] shadow-2xl shadow-black/30 backdrop-blur-xl transition-colors duration-200">
       <header
         data-drag-handle
-        className="flex h-12 shrink-0 cursor-move touch-none select-none items-center justify-between border-b border-white/10 bg-white/5 pl-4 pr-2">
+        className="flex h-12 shrink-0 cursor-move touch-none select-none items-center justify-between border-b border-[color:var(--os-border)] bg-[var(--os-sidebar)] pl-4 pr-2 transition-colors duration-200">
         <div className="flex min-w-0 items-center gap-3">
           <WindowIcon
             size={17}
-            className="shrink-0 text-emerald-400"/>
+            className="shrink-0 text-[color:var(--os-accent)]"/>
 
-          <h2 className="truncate text-sm font-medium tracking-wide text-white/90 capitalize">
+          <h2 className="truncate text-sm font-medium tracking-wide text-[color:var(--os-text)] capitalize">
             {title}
           </h2>
         </div>
 
         <div className="flex shrink-0 items-center gap-1">
-
           <button
             type="button"
             aria-label="Minimize window"
             onClick={() => onMinimize(windowState.id)}
-            className="flex h-8 w-9 cursor-pointer items-center justify-center rounded-lg text-white/50 transition-colors hover:bg-white/10 hover:text-white">
+            className="flex h-8 w-9 cursor-pointer items-center justify-center rounded-lg text-[color:var(--os-muted)] transition-colors hover:bg-[var(--os-hover)] hover:text-[color:var(--os-text)]">
             <Minus size={16} />
           </button>
 
           <button
             type="button"
-            aria-label={windowState.isMaximized ? "Restore window" : "Maximize window"}
+            aria-label={ windowState.isMaximized? "Restore window" : "Maximize window"}
             onClick={() => onMaximize(windowState.id)}
-            className="flex h-8 w-9 cursor-pointer items-center justify-center rounded-lg text-white/50 transition-colors hover:bg-white/10 hover:text-white">
+            className="flex h-8 w-9 cursor-pointer items-center justify-center rounded-lg text-[color:var(--os-muted)] transition-colors hover:bg-[var(--os-hover)] hover:text-[color:var(--os-text)]">
             {windowState.isMaximized ? (
               <Copy size={14} />
             ) : (
               <Square size={14} />
             )}
           </button>
+
           <button
             type="button"
             aria-label="Close window"
             onClick={onClickClose}
-            className="flex h-8 w-9 cursor-pointer items-center justify-center rounded-lg text-white/50 transition-colors hover:bg-red-500/80 hover:text-white">
+            className="flex h-8 w-9 cursor-pointer items-center justify-center rounded-lg text-[color:var(--os-muted)] transition-colors hover:bg-red-500/80 hover:text-white">
             <X size={17} />
           </button>
-
         </div>
       </header>
 
       <div
-        className={`min-h-0 flex-1 overflow-auto p-5 text-white/80 ${isDragging ? "pointer-events-none select-none" : ""}`}>
+        className={`min-h-0 flex-1 overflow-auto p-5 text-[color:var(--os-text)] ${ isDragging ? "pointer-events-none select-none" : ""}`}>
         {children}
       </div>
 
-      <div className="h-px shrink-0 bg-gradient-to-r from-transparent via-emerald-400/30 to-transparent" />
+      <div className="h-px shrink-0 bg-linear-to-r from-transparent via-[var(--os-accent)] to-transparent opacity-30" />
+
       {!windowState.isMaximized && (
         <>
           <div

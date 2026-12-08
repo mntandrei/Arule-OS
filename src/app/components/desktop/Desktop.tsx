@@ -1,5 +1,7 @@
 "use client";
 
+import type { CSSProperties } from "react";
+
 import { useCallback, useRef, useState, useEffect } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -8,8 +10,9 @@ import DesktopGrid from "./DesktopGrid";
 import Taskbar from "./Taskbar";
 
 import type { AppId, IconPosition, WindowState} from "../../types/desktop";
-import { saveIconPositions, getIconPositions,} from "../../lib/desktopStorage";
+import {saveIconPositions, getIconPositions, savePreferences, getPreferences} from "../../lib/desktopStorage";
 import { saveOpenWindows, getOpenWindows } from "../../lib/session";
+import { wallpapers } from "../../lib/wallpapers";
 
 import AppWindow from "../workspace/AppWindow";
 import Browser from "../apps/Browser";
@@ -35,7 +38,12 @@ export default function Desktop() {
   const [volume, setVolume] = useState(100);
   const [previousVolume, setPreviousVolume] = useState(100);
 
-  const [wallpaper, setWallpaper] = useState("#090d15");
+  const [wallpaper, setWallpaper] = useState("midnight");
+  const [accentColor, setAccentColor] = useState("#34d399");
+
+  const [isDarkMode, setIsDarkMode] = useState(true);
+
+  const [arePreferencesLoaded, setArePreferencesLoaded] = useState(false);
 
   const handleWifiChange = (enabled: boolean) => {
     setIsWifiEnabled(enabled);
@@ -160,6 +168,48 @@ export default function Desktop() {
 
     saveIconPositions(iconPositions);
   }, [iconPositions, isLoaded]);
+
+  useEffect(() => {
+  const saved = getPreferences();
+
+  if (saved) {
+    setVolume(saved.volume ?? 100);
+    setPreviousVolume(saved.previousVolume ?? 100);
+    setIsWifiEnabled(saved.isWifiEnabled ?? true);
+    setIsBluetoothEnabled(saved.isBluetoothEnabled ?? false);
+    setIsAirplaneModeEnabled(saved.isAirplaneModeEnabled ?? false);
+    setIsDarkMode(saved.isDarkMode ?? true);
+    setWallpaper(saved.wallpaper ?? "midnight");
+    setAccentColor(saved.accentColor ?? "#34d399");
+  }
+
+  setArePreferencesLoaded(true);
+}, []);
+
+useEffect(() => {
+  if (!arePreferencesLoaded) return;
+
+  savePreferences({
+    volume,
+    previousVolume,
+    isWifiEnabled,
+    isBluetoothEnabled,
+    isAirplaneModeEnabled,
+    isDarkMode,
+    wallpaper,
+    accentColor,
+  });
+}, [
+  arePreferencesLoaded,
+  volume,
+  previousVolume,
+  isWifiEnabled,
+  isBluetoothEnabled,
+  isAirplaneModeEnabled,
+  isDarkMode,
+  wallpaper,
+  accentColor,
+]);
 
   const moveIcon = (id: AppId, row: number, column: number) => {
     setIconPositions((previous) => {
@@ -291,10 +341,19 @@ export default function Desktop() {
     );
   }, []);
 
+  const selectedWallpaper = wallpapers.find((item) => item.id === wallpaper);
+
+  const handleWallpaperChange = (id: string) => {
+    if (id === wallpaper) return;
+
+    setWallpaper(id);
+  };
+
   return (
     <main
       ref={desktopRef}
-      style={{ background: wallpaper }}
+      data-theme={isDarkMode ? "dark" : "light"}
+      style={{background: selectedWallpaper?.background ?? "#090d15", "--os-accent-selected": accentColor,} as CSSProperties}
       className="relative h-dvh w-full overflow-hidden text-white">
       {isLoaded && (
         <DesktopGrid
@@ -336,7 +395,13 @@ export default function Desktop() {
               isBluetoothEnabled={isBluetoothEnabled}
               setIsBluetoothEnabled={handleBluetoothChange}
               isAirplaneModeEnabled={isAirplaneModeEnabled}
-              setIsAirplaneModeEnabled={handleAirplaneModeChange}/>
+              setIsAirplaneModeEnabled={handleAirplaneModeChange}
+              wallpaper={wallpaper}
+              onWallpaperChange={handleWallpaperChange}
+              isDarkMode={isDarkMode}
+              setIsDarkMode={setIsDarkMode}
+              accentColor={accentColor}
+              setAccentColor={setAccentColor}/>
           )}
         </AppWindow>
       ))}
@@ -356,9 +421,7 @@ export default function Desktop() {
           isBluetoothEnabled={isBluetoothEnabled}
           volume={volume}
           onToggleWifi={() => handleWifiChange(!isWifiEnabled)}
-          onToggleBluetooth={() =>
-            handleBluetoothChange(!isBluetoothEnabled)
-          }
+          onToggleBluetooth={() => handleBluetoothChange(!isBluetoothEnabled)}
           onVolumeChange={setVolume}
           onToggleMute={toggleMute}/>
       )}
